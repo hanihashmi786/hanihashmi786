@@ -202,12 +202,13 @@ def _anim(attr_values, attr="transform", kind="translate"):
             f'calcMode="spline" keyTimes="{times}" keySplines="{splines}" values="{attr_values}"/>')
 
 
-def cat_back(cx, cy):
+def cat_back(cx, cy, eye_col=None, ear_col=None, nose_col=None):
     """Ears, head and tail: drawn before the editor so its edge hides the chin."""
+    eye_col, ear_col, nose_col = eye_col or GOLD, ear_col or EAR_PINK, nose_col or NOSE
     pupils = ";".join(f"{dx} {dy}" for _, dx, dy, _ in LOOK)
     tilt = ";".join(f"{r} 0 30" for *_, r in LOOK)
     ear = (f'<path d="M-50 -10 Q-58 -54 -46 -58 Q-36 -58 -16 -38 Z" fill="{FUR}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-           f'<path d="M-46 -20 Q-50 -46 -44 -49 Q-38 -48 -26 -36 Z" fill="{EAR_PINK}"/>')
+           f'<path d="M-46 -20 Q-50 -46 -44 -49 Q-38 -48 -26 -36 Z" fill="{ear_col}"/>')
     eye = []
     for side in (-1, 1):
         ex = 21 * side
@@ -215,7 +216,7 @@ def cat_back(cx, cy):
             f'<clipPath id="eye{side}"><circle cx="{ex}" cy="0" r="13.5"/></clipPath>'
             f'<circle cx="{ex}" cy="0" r="13.5" fill="#FFFFFF" stroke="{INK}" stroke-width="2.6"/>'
             f'<g clip-path="url(#eye{side})"><g>'
-            f'<circle cx="{ex}" cy="1" r="9.5" fill="{GOLD}"/>'
+            f'<circle cx="{ex}" cy="1" r="9.5" fill="{eye_col}"/>'
             f'<circle cx="{ex}" cy="1" r="5.6" fill="{INK}"/>'
             f'<circle cx="{ex - 2.6}" cy="-2.4" r="2.2" fill="#FFFFFF"/>'
             f'{_anim(pupils)}</g>'
@@ -227,7 +228,7 @@ def cat_back(cx, cy):
         f'<ellipse cx="0" cy="22" rx="24" ry="15" fill="{FUR_LIGHT}"/>'
         f'<path d="M-12 -30 q4 -6 8 0 M-2 -33 q4 -6 8 0 M8 -30 q4 -6 8 0" stroke="{FUR_DARK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
         + "".join(eye) +
-        f'<path d="M-5 15 L5 15 L0 20.5 Z" fill="{NOSE}" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round"/>'
+        f'<path d="M-5 15 L5 15 L0 20.5 Z" fill="{nose_col}" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round"/>'
         f'<path d="M0 20.5 V24 M0 24 q-5 5 -10 1 M0 24 q5 5 10 1" stroke="{INK}" stroke-width="2" fill="none" stroke-linecap="round"/>'
         f'<g stroke="{FUR_LIGHT}" stroke-width="1.3" stroke-linecap="round" opacity=".9">'
         f'<path d="M-26 18 L-60 11 M-26 22 L-61 22 M-26 26 L-57 32 M26 18 L60 11 M26 22 L61 22 M26 26 L57 32"/></g>')

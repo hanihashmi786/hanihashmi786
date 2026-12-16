@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://hanihashmi.vercel.app"><img alt="Portfolio: hanihashmi.vercel.app" src="./assets/links/portfolio.svg" width="30%"></a>
-  <a href="https://linkedin.com/in/hanihashmi786"><img alt="LinkedIn: in/hanihashmi786" src="./assets/links/linkedin.svg" width="30%"></a>
+  <a href="https://www.linkedin.com/in/hanihashmi"><img alt="LinkedIn: in/hanihashmi" src="./assets/links/linkedin.svg" width="30%"></a>
   <a href="https://github.com/hanihashmi786?tab=repositories"><img alt="GitHub: @hanihashmi786" src="./assets/links/github.svg" width="30%"></a>
 </p>
 

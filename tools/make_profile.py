@@ -33,7 +33,7 @@ ASSETS = ROOT / "assets"
 ICONS = Path(__file__).resolve().parent / "icons"
 W = 1280
 EMPTY = "#1E1E1F"
-# Red, like the contribution-square look it is modelled on. The cat keeps its gold eyes.
+# Red, like the contribution-square look it is modelled on; the cat matches it.
 RED = "#FF3B3B"
 REDS = ["#2A1414", "#4D1A1C", "#8E2025", "#C9262C", RED, "#FF9A94"]  # dark → bright
 
@@ -157,7 +157,7 @@ def hero():
                 f'<text x="396" y="{ty + 67}" font-family="JetBrains Mono" font-size="14" fill="{COMMENT}">Riyadh, Saudi Arabia</text>'
                 f'<circle cx="590" cy="{ty + 62}" r="4" fill="{OK}"/><text x="602" y="{ty + 67}" font-family="JetBrains Mono" '
                 f'font-size="14" fill="{COMMENT}">open to work</text></g>')
-    cat = cat_back(1170, top - 32)
+    cat = cat_back(1170, top - 32, eye_col=RED, ear_col="#E0565B", nose_col="#C9262C")
     paws = cat_tail(1196, top - 4) + cat_paws(1170, top + 4)
     fonts = "".join([font_face("Poppins", 700, "Hani Mustafa Hashmi"),
                      font_face("JetBrains Mono", 400, "> Product Developer · Software Engineer · Python at the core, AI at the edge "
@@ -284,7 +284,7 @@ def stack():
 # (file, label, subtitle, icon): the portfolio's own "H" favicon, then the real
 # LinkedIn and GitHub marks (Devicon); GitHub's black mark is turned white.
 LINKS = [("portfolio", "Portfolio", "hanihashmi.vercel.app", ("file:portfolio-h.svg", "")),
-         ("linkedin", "LinkedIn", "in/hanihashmi786", ("linkedin/linkedin-original", "")),
+         ("linkedin", "LinkedIn", "in/hanihashmi", ("linkedin/linkedin-original", "")),
          ("github", "GitHub", "@hanihashmi786", ("github/github-original", "white"))]
 
 
