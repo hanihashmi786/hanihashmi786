@@ -78,7 +78,11 @@ def _win():
 def frame(h, title, body, fonts):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t">
   <title id="t">{escape(title)}</title>
-  <defs><style>{fonts}</style></defs>
+  <defs><style>{fonts}
+    .sq {{ animation: on .35s ease-out both; }}
+    @keyframes on {{ from {{ opacity: 0 }} to {{ opacity: 1 }} }}
+    @media (prefers-reduced-motion: reduce) {{ .sq {{ animation: none }} }}
+  </style></defs>
   <rect width="{W}" height="{h}" rx="16" fill="{BG}"/>
   <path d="M0 16 a16 16 0 0 1 16 -16 H{W - 16} a16 16 0 0 1 16 16 V44 H0 z" fill="{PANEL}"/>
   <line x1="0" y1="44" x2="{W}" y2="44" stroke="{CURRENT}"/>
@@ -154,7 +158,8 @@ def heatmap_svg(days, today):
         n = by_day.get(d, 0)
         lvl = 0 if n == 0 else min(4, 1 + int(3 * (n - 1) / max(peak - 1, 1) + 0.5) if peak > 1 else 4)
         lvl = max(1, lvl) if n else 0
-        rects.append(f'<rect x="{x0 + col * step}" y="{y0 + row * step}" width="{cell}" height="{cell}" rx="4" '
+        rects.append(f'<rect class="sq" style="animation-delay:{0.15 + col * 0.035 + row * 0.012:.2f}s" '
+                     f'x="{x0 + col * step}" y="{y0 + row * step}" width="{cell}" height="{cell}" rx="4" '
                      f'fill="{LEVELS[lvl]}"><title>{n} contributions on {d.isoformat()}</title></rect>')
         if row == 0 and d.month != last_month and d.day <= 7:
             months.append(f'<text x="{x0 + col * step}" y="{y0 - 14}" font-family="JetBrains Mono" font-size="13" '
