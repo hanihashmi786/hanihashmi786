@@ -4,14 +4,10 @@
 
 <img alt="Tech stack: Python, Django, Flask, Node.js, Express, TypeScript, JavaScript, React, React Native, Next.js, Angular, Tailwind, Redux, HTML5, CSS3, Electron, PostgreSQL, MySQL, MongoDB, Redis, SQLite, Firebase, TensorFlow, Keras, NumPy, Jupyter, Git, GitHub, Docker, AWS, VS Code, Linux." src="./assets/stack.svg" width="100%">
 
-<img alt="GitHub stats for hanihashmi786: total contributions, current streak and longest streak." src="./assets/stats.svg" width="100%">
-
-<img alt="Contribution heatmap for the last year." src="./assets/heatmap.svg" width="100%">
-
 <p align="center">
   <a href="https://hanihashmi.vercel.app"><img alt="Portfolio: hanihashmi.vercel.app" src="./assets/links/portfolio.svg" width="30%"></a>
   <a href="https://linkedin.com/in/hanihashmi786"><img alt="LinkedIn: in/hanihashmi786" src="./assets/links/linkedin.svg" width="30%"></a>
   <a href="https://github.com/hanihashmi786?tab=repositories"><img alt="GitHub: @hanihashmi786" src="./assets/links/github.svg" width="30%"></a>
 </p>
 
-<p align="center"><sub>Every section is an SVG built from contribution squares by the scripts in <a href="./tools">/tools</a>. The stats refresh daily.</sub></p>
+<p align="center"><sub>Every section is an SVG built from contribution squares by the scripts in <a href="./tools">/tools</a>.</sub></p>

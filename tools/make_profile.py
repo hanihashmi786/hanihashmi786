@@ -24,7 +24,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-from make_banner import (BG, PANEL, CURRENT, FG, MUTED, COMMENT, GOLD, OK,
+from make_banner import (BG, PANEL, CURRENT, FG, MUTED, COMMENT, OK,
                          TL_RED, TL_YELLOW, TL_GREEN, font_face, cat_back, cat_tail, cat_paws)
 
 USER = "hanihashmi786"
@@ -33,7 +33,9 @@ ASSETS = ROOT / "assets"
 ICONS = Path(__file__).resolve().parent / "icons"
 W = 1280
 EMPTY = "#1E1E1F"
-GOLDS = ["#2A2416", "#4A3F22", "#8A7233", "#C9A64A", GOLD, "#FFF0B8"]  # dark → bright
+# Red, like the contribution-square look it is modelled on. The cat keeps its gold eyes.
+RED = "#FF3B3B"
+REDS = ["#2A1414", "#4D1A1C", "#8E2025", "#C9262C", RED, "#FF9A94"]  # dark → bright
 
 BUILD = """
   .sq { animation: on .32s ease-out both; }
@@ -80,7 +82,7 @@ def window(h, title, body, fonts, desc, extra_defs="", top=0):
 
 
 def section_head(x, y, name, cmd):
-    return (f'<rect x="{x}" y="{y - 12}" width="12" height="12" rx="2" fill="{GOLD}"/>'
+    return (f'<rect x="{x}" y="{y - 12}" width="12" height="12" rx="2" fill="{RED}"/>'
             f'<text x="{x + 22}" y="{y}" font-family="JetBrains Mono" font-weight="700" font-size="17" fill="{FG}">{escape(name)}'
             f'<tspan font-weight="400" fill="{COMMENT}" font-size="14">   {escape(cmd)}</tspan></text>')
 
@@ -106,11 +108,11 @@ def pixel_name(word, x0, y0, step, size, delay0):
         for c, bit in enumerate(line):
             x, y = x0 + c * step, y0 + r * step
             if bit == "1":
-                fill = GOLDS[5] if rnd.random() < .18 else GOLDS[4]
+                fill = REDS[5] if rnd.random() < .18 else REDS[4]
                 d = delay0 + c * 0.045 + r * 0.02
                 out.append(f'<rect class="sq" style="animation-delay:{d:.2f}s" x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{fill}"/>')
             else:
-                fill = GOLDS[0] if rnd.random() < .05 else EMPTY
+                fill = REDS[0] if rnd.random() < .05 else EMPTY
                 out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{fill}"/>')
     return "".join(out), len(rows[0]) * step, len(rows) * step
 
@@ -128,8 +130,8 @@ def pixel_avatar(x0, y0, n, step, size, delay0):
     for i, v in enumerate(px):
         r, c = divmod(i, n)
         t = (v - lo) / max(hi - lo, 1)
-        lvl = min(len(GOLDS) - 1, int(t * len(GOLDS)))
-        fill = EMPTY if t < .1 else GOLDS[lvl]
+        lvl = min(len(REDS) - 1, int(t * len(REDS)))
+        fill = EMPTY if t < .1 else REDS[lvl]
         d = delay0 + rank[i] / (n * n) * 1.8
         out.append(f'<rect class="sq" style="animation-delay:{d:.2f}s" x="{x0 + c * step}" y="{y0 + r * step}" '
                    f'width="{size}" height="{size}" rx="1.5" fill="{fill}"/>')
@@ -148,8 +150,8 @@ def hero():
     body.append(f'<text class="row" style="animation-delay:2.3s" x="372" y="{ty}" font-family="Poppins" font-weight="700" '
                 f'font-size="30" fill="{FG}">Hani Mustafa Hashmi</text>')
     body.append(f'<text class="row" style="animation-delay:2.5s" x="374" y="{ty + 34}" font-family="JetBrains Mono" font-size="17" fill="{MUTED}">'
-                f'<tspan fill="{GOLD}">&gt;</tspan> Product Developer · Software Engineer · <tspan fill="{GOLD}">Python</tspan> at the core, '
-                f'<tspan fill="{GOLD}">AI</tspan> at the edge</text>')
+                f'<tspan fill="{RED}">&gt;</tspan> Product Developer · Software Engineer · <tspan fill="{RED}">Python</tspan> at the core, '
+                f'<tspan fill="{RED}">AI</tspan> at the edge</text>')
     body.append(f'<g class="row" style="animation-delay:2.7s"><circle cx="381" cy="{ty + 62}" r="6.5" fill="none" stroke="{COMMENT}" stroke-width="1.6"/>'
                 f'<circle cx="381" cy="{ty + 62}" r="2" fill="{COMMENT}"/>'
                 f'<text x="396" y="{ty + 67}" font-family="JetBrains Mono" font-size="14" fill="{COMMENT}">Riyadh, Saudi Arabia</text>'
@@ -187,15 +189,15 @@ def about():
     x0, y0, step = 56, 120, 42
     body = [section_head(36, 88, "about", "git log --graph --oneline")]
     last_y = y0 + (len(LOG) - 1) * step
-    body.append(f'<path class="draw" d="M{x0} {y0} V{last_y}" stroke="{GOLD}" stroke-width="3" stroke-linecap="round" fill="none"/>')
+    body.append(f'<path class="draw" d="M{x0} {y0} V{last_y}" stroke="{RED}" stroke-width="3" stroke-linecap="round" fill="none"/>')
     for i, (ref, msg, when) in enumerate(LOG):
         y = y0 + i * step
         h = hashlib.sha1(msg.encode()).hexdigest()[:7]
         d = 0.3 + i * 0.28
         head = i == 0
-        dot = (f'<circle cx="{x0}" cy="{y}" r="8" fill="{BG}" stroke="{GOLD}" stroke-width="3"/>' if head else
-               f'<rect x="{x0 - 6}" y="{y - 6}" width="12" height="12" rx="2" fill="{GOLD}"/>')
-        refs = f'<tspan fill="{GOLD}" font-weight="700">{escape(ref)} </tspan>' if ref else ""
+        dot = (f'<circle cx="{x0}" cy="{y}" r="8" fill="{BG}" stroke="{RED}" stroke-width="3"/>' if head else
+               f'<rect x="{x0 - 6}" y="{y - 6}" width="12" height="12" rx="2" fill="{RED}"/>')
+        refs = f'<tspan fill="{RED}" font-weight="700">{escape(ref)} </tspan>' if ref else ""
         body.append(f'<g class="row" style="animation-delay:{d:.2f}s">{dot}'
                     f'<text x="{x0 + 26}" y="{y + 5}" font-family="JetBrains Mono" font-size="15" fill="{FG}">'
                     f'<tspan fill="{COMMENT}">{h} </tspan>{refs}{escape(msg)}</text>'
@@ -279,20 +281,34 @@ def stack():
 
 
 # --- link buttons ------------------------------------------------------------
-LINKS = [("portfolio", "Portfolio", "hanihashmi.vercel.app"), ("linkedin", "LinkedIn", "in/hanihashmi786"),
-         ("github", "GitHub", "@hanihashmi786")]
+# (file, label, subtitle, icon): the portfolio's own "H" favicon, then the real
+# LinkedIn and GitHub marks (Devicon); GitHub's black mark is turned white.
+LINKS = [("portfolio", "Portfolio", "hanihashmi.vercel.app", ("file:portfolio-h.svg", "")),
+         ("linkedin", "LinkedIn", "in/hanihashmi786", ("linkedin/linkedin-original", "")),
+         ("github", "GitHub", "@hanihashmi786", ("github/github-original", "white"))]
 
 
-def link_button(label, sub):
+def link_icon(spec):
+    src, fix = spec
+    if src.startswith("file:"):
+        data = (ICONS / src[5:]).read_bytes()
+        return "data:image/svg+xml;base64," + base64.b64encode(data).decode(), fix
+    return logo(src, "", "FFFFFF"), fix
+
+
+def link_button(label, sub, icon):
     w, h = 300, 64
+    href, fix = link_icon(icon)
+    filt = ('<filter id="white"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>'
+            if fix == "white" else "")
     fonts = "".join([font_face("Poppins", 600, label), font_face("JetBrains Mono", 400, sub)])
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}: {escape(sub)}">
-  <defs><style>{fonts}</style></defs>
+  <defs><style>{fonts}</style>{filt}</defs>
   <rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="{BG}" stroke="{CURRENT}" stroke-width="1.5"/>
-  <rect x="18" y="{h / 2 - 6}" width="12" height="12" rx="2" fill="{GOLD}"/>
-  <text x="44" y="29" font-family="Poppins" font-weight="600" font-size="17" fill="{FG}">{escape(label)}</text>
-  <text x="44" y="48" font-family="JetBrains Mono" font-size="13" fill="{COMMENT}">{escape(sub)}</text>
-  <text x="{w - 20}" y="39" text-anchor="end" font-family="JetBrains Mono" font-size="18" fill="{GOLD}">&#8599;</text>
+  <image x="18" y="{h / 2 - 14}" width="28" height="28" href="{href}"{' filter="url(#white)"' if fix == "white" else ""}/>
+  <text x="58" y="29" font-family="Poppins" font-weight="600" font-size="17" fill="{FG}">{escape(label)}</text>
+  <text x="58" y="48" font-family="JetBrains Mono" font-size="13" fill="{COMMENT}">{escape(sub)}</text>
+  <text x="{w - 20}" y="39" text-anchor="end" font-family="JetBrains Mono" font-size="18" fill="{RED}">&#8599;</text>
 </svg>
 '''
 
@@ -303,8 +319,8 @@ def main():
     for name, build in (("hero", hero), ("about", about), ("stack", stack)):
         (ASSETS / f"{name}.svg").write_text(build(), encoding="utf-8")
         print(f"wrote assets/{name}.svg ({(ASSETS / f'{name}.svg').stat().st_size // 1024} KB)")
-    for key, label, sub in LINKS:
-        (ASSETS / "links" / f"{key}.svg").write_text(link_button(label, sub), encoding="utf-8")
+    for key, label, sub, icon in LINKS:
+        (ASSETS / "links" / f"{key}.svg").write_text(link_button(label, sub, icon), encoding="utf-8")
     print("wrote assets/links/*.svg")
 
 
